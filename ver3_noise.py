@@ -1,11 +1,11 @@
 """Slow-blink ASCII animation.
 
 Put this next to eye3.jpg, then:
-    python blink.py                         play in the terminal (Ctrl+C to stop)
-    python blink.py --width 220 --height 61 play at another resolution
-    python blink.py --noise 0.25            override noise intensity from CLI
-    python blink.py --save                  write each frame to frames/*.txt
-    python blink.py --gif                   write blink.gif (preview)
+    py ver3_noise.py                         play in the terminal (Ctrl+C to stop)
+    py ver3_noise.py --width 220 --height 61 play at another resolution
+    py ver3_noise.py --noise 0.25            override noise intensity from CLI
+    py ver3_noise.py --save                  write each frame to frames/*.txt
+    py ver3_noise.py --gif                   write blink.gif (preview)
 Needs: pip install pillow numpy
 """
 import argparse
