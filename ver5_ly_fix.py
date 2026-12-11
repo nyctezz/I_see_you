@@ -7,6 +7,7 @@ Put this next to eye3.jpg, then:
     py ver4_export.py --save                  write each frame to frames/*.txt
     py ver4_export.py --gif                   write blink.gif (preview)
     py ver4_export.py --dur                   write blink.dur (for ly animation)
+    py ver4_export.py --dur --fg 13           set foreground color index in .dur
 Needs: pip install pillow numpy
 """
 import argparse
@@ -269,7 +270,7 @@ def save_gif(frames, path):
                 duration=round(1000 / FPS), loop=0)
 
 
-def save_dur(frames, path, fps, version=7, color_format="16"):
+def save_dur(frames, path, fps, version=7, color_format="16", fg_idx=5, bg_idx=0):
     if not frames:
         raise ValueError("No frames to write to .dur")
 
@@ -286,9 +287,9 @@ def save_dur(frames, path, fps, version=7, color_format="16"):
 
         # v7 indexes colorMap[col][row]; v8 indexes colorMap[row][col]
         if version == 7:
-            color_map = [[[7, 0] for _ in range(lines)] for _ in range(columns)]
+            color_map = [[[fg_idx, bg_idx] for _ in range(lines)] for _ in range(columns)]
         else:
-            color_map = [[[7, 0] for _ in range(columns)] for _ in range(lines)]
+            color_map = [[[fg_idx, bg_idx] for _ in range(columns)] for _ in range(lines)]
 
         dur_frames.append({
             "frameNumber": idx,
@@ -329,6 +330,7 @@ def main():
     p.add_argument("--noise", type=float, default=NOISE_AMOUNT)
     p.add_argument("--dur-version", type=int, choices=[7, 8], default=7)
     p.add_argument("--color-format", type=str, default="16")
+    p.add_argument("--fg", type=int, default=5)
     p.add_argument("--save", action="store_true")
     p.add_argument("--gif", action="store_true")
     p.add_argument("--dur", action="store_true")
@@ -357,8 +359,18 @@ def main():
         save_gif(frames, "blink.gif")
         print("Saved blink.gif")
     if args.dur:
-        save_dur(frames, "blink.dur", FPS, version=args.dur_version, color_format=args.color_format)
-        print(f"Saved blink.dur (v{args.dur_version}, {args.color_format}-col, {len(frames)} frames @ {FPS} fps)")
+        save_dur(
+            frames,
+            "blink.dur",
+            FPS,
+            version=args.dur_version,
+            color_format=args.color_format,
+            fg_idx=args.fg,
+        )
+        print(
+            f"Saved blink.dur (v{args.dur_version}, {args.color_format}-col, "
+            f"fg={args.fg}, {len(frames)} frames @ {FPS} fps)"
+        )
     if args.save or args.gif or args.dur:
         return
 
